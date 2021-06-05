@@ -50,6 +50,24 @@ entities = p.nearby_entities('jeremylightsmith', 20)
 ]
 ```
 
+## Set day time
+
+Set time of day with:
+
+```
+p.set_day_time('day')
+```
+
+Valid values are: day, night, noon, midnight
+
+## Lift boot
+
+If you are playing with the "boot" enabled, you won't be able to kill mobs, break blocks, or pickup items. You can lift this "boot" for 30 seconds by calling:
+
+```
+p.lift_boot()
+```
+
 # Recipes
 
 ## Place a block above a player's head
