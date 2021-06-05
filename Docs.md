@@ -15,28 +15,47 @@ p = pycklecraft.PicklecraftClient('flarion.local', verbose=True)
 
 ## Place a block
 
-To place a block of type 'GLASS' at x,y,z of 200, 300, -500:
+To place a glass block at x,y,z of 200, 300, -500:
 
 ```python
-p.place_block('GLASS', 200, 300, -500)
+p.place_block('glass', [200, 300, -500])
 ```
 
-the 'type' will be one of [[Block Types]]
+the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.com/) (look at the names that start with "minecraft:")
+
+## Place a many blocks
+
+To fill all the space from one point to another with water:
+
+```python
+p.place_block('water', [200, 300, -500], [300, 100, -600])
+```
 
 ## Get all players
 
 ```python
 players = p.players
-
-=> [{"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremylightsmith", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}]
 ```
 
 ## Get specific player
 
 ```python
 player = p.player('jeremylightsmith')
+
 player.data
 => {"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremylightsmith", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}
+
+player.position
+=> [100.50084227348208, 68.0, -128.58622119695713]
+
+player.x
+=> 100
+
+player.y
+=> 68
+
+player.z
+=> -128
 ```
 
 ## Get nearby entities
@@ -61,6 +80,23 @@ p.set_day_time('day')
 ```
 
 Valid values are: day, night, noon, midnight
+
+## Get blocks
+
+Get a list of all blocks between points:
+
+```python
+p.get_blocks([100, 150, 100], [110, 150, 120])
+=> [
+ {'type': 'minecraft:dirt'},
+ {'type': 'minecraft:grass_block',
+  'properties': {'BooleanProperty{name=snowy, clazz=class java.lang.Boolean, values=[true, false]}': 'false'}},
+ {'type': 'minecraft:air'},
+ {'type': 'minecraft:dirt'},
+ {'type': 'minecraft:diamond_block'},
+ ...
+]
+```
 
 ## Lift boot
 
