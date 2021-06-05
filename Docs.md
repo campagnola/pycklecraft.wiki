@@ -93,8 +93,7 @@ Get a list of all blocks between points:
 p.get_blocks([100, 150, 100], [110, 150, 120])
 => [
  {'type': 'minecraft:dirt'},
- {'type': 'minecraft:grass_block',
-  'properties': {'snowy': 'false'}},
+ {'type': 'minecraft:grass_block', 'properties': {'snowy': 'false'}},
  {'type': 'minecraft:air'},
  {'type': 'minecraft:dirt'},
  {'type': 'minecraft:diamond_block'},
