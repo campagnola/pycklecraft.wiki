@@ -28,7 +28,7 @@ the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.co
 To fill all the space from one point to another with water:
 
 ```python
-p.place_block('water', [200, 300, -500], [300, 100, -600])
+p.place_blocks('water', [200, 300, -500], [300, 100, -600])
 ```
 
 ## Get all players
@@ -44,7 +44,11 @@ player = p.player('jeremylightsmith')
 
 player.data
 => {"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremylightsmith", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}
+```
 
+To get position information for that player:
+
+```
 player.position
 => [100.50084227348208, 68.0, -128.58622119695713]
 
