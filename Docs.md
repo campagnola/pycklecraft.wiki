@@ -116,5 +116,5 @@ p.lift_boot()
 
 ```python
 player = p.player('jeremylightsmith')
-p.place_block('GLASS', player.x, player.y + 2, player.z)
+p.place_block('glass', player.x, player.y + 2, player.z)
 ```
