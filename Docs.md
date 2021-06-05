@@ -1,5 +1,7 @@
 This is how to use pycklecraft.
 
+[[Python basics]]
+
 # Basics
 
 ## Get a connection
