@@ -33,7 +33,7 @@ players = p.players
 
 ```python
 player = p.player('jeremylightsmith')
-
+player.data
 => {"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremylightsmith", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}
 ```
 
@@ -73,7 +73,6 @@ p.lift_boot()
 ## Place a block above a player's head
 
 ```python
-player = p.player 'jeremylightsmith'
-x,y,z = player['position']
-p.place_block 'GLASS', x, y + 2, z
+player = p.player('jeremylightsmith')
+p.place_block('GLASS', player.x, player.y + 2, player.z)
 ```
