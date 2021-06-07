@@ -23,12 +23,26 @@ p.place_block('glass', [200, 300, -500])
 
 the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.com/) (look at the names that start with "minecraft:")
 
-## Place a many blocks
+## Place many blocks
 
 To fill all the space from one point to another with water:
 
 ```python
 p.place_blocks('water', [200, 300, -500], [300, 100, -600])
+```
+
+## Place blocks in a line
+
+Given a position and rotation, you can place a line of blocks:
+
+```
+p.place_blocks_in_line('iron_ore', [100, 200, 300], 194.55, 5)
+```
+
+To place 20 blocks in the direction a player is looking:
+
+```
+p.place_blocks_in_line('iron_ore', player.position, player.rotation[1], 20)
 ```
 
 ## Get all players
