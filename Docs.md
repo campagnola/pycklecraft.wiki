@@ -123,6 +123,22 @@ If you are playing with the "boot" enabled, you won't be able to kill mobs, brea
 p.lift_boot()
 ```
 
+## Listen for a command
+
+```
+def on_command(cmd):
+    print("CMD:", cmd)
+
+p.set_on_command(on_command)
+```
+
+This would listen for a specific command...
+
+```
+def on_command(cmd):
+    print("CMD:", cmd)
+```
+
 # Recipes
 
 ## Place a block above a player's head
