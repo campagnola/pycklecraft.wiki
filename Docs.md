@@ -89,6 +89,16 @@ entities = mc.nearby_entities('jeremylightsmith', 20)
 ]
 ```
 
+## Spawn an entity
+
+To place a spider at x,y,z of 200, 300, -500:
+
+```python
+mc.spawn_entity('spider', [200, 300, -500])
+```
+
+the first argument will be one of [Entity Types](https://minecraft-ids.grahamedgecombe.com/entities) (look at the names that start with "minecraft:" - not all of them work for some reason)
+
 ## Set day time
 
 Set time of day with:
