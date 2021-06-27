@@ -13,37 +13,7 @@ import pycklecraft
 mc = pycklecraft.PicklecraftClient('flarion.local', verbose=True)
 ```
 
-## Place a block
-
-To place a glass block at x,y,z of 200, 300, -500:
-
-```python
-mc.place_block('glass', [200, 300, -500])
-```
-
-the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.com/) (look at the names that start with "minecraft:")
-
-## Place many blocks
-
-To fill all the space from one point to another with water:
-
-```python
-mc.place_blocks('water', [200, 300, -500], [300, 100, -600])
-```
-
-## Place blocks in a line
-
-Given a position and rotation, you can place a line of blocks:
-
-```python
-mc.place_blocks_in_line('iron_ore', [100, 200, 300], 194.55, 5)
-```
-
-To place 20 blocks in the direction a player is looking:
-
-```python
-mc.place_blocks_in_line('iron_ore', player.position, player.rotation[1], 20)
-```
+# Players
 
 ## Get all players
 
@@ -76,38 +46,39 @@ player.z
 => -128
 ```
 
-## Get nearby entities
+# Blocks
 
-To get entities within 20 blocks of the player with name 'jeremylightsmith',
+## Place a block
 
-```python
-entities = mc.nearby_entities('jeremylightsmith', 20)
-
-=> [
-  {"rotation"=>[0.0, 144.65784], "name"=>"Skeleton", "id"=>1547, "position"=>[102.94159925548978, 52.0, -116.88061295634945]}, 
-  {"rotation"=>[0.0, 269.92163], "name"=>"Zombie", "id"=>1417, "position"=>[112.88471024118915, 71.0, -126.49907592295955]}
-]
-```
-
-## Spawn an entity
-
-To place a spider at x,y,z of 200, 300, -500:
+To place a glass block at x,y,z of 200, 300, -500:
 
 ```python
-mc.spawn_entity('spider', [200, 300, -500])
+mc.place_block('glass', [200, 300, -500])
 ```
 
-the first argument will be one of [Entity Types](https://minecraft-ids.grahamedgecombe.com/entities) (look at the names that start with "minecraft:" - not all of them work for some reason)
+the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.com/) (look at the names that start with "minecraft:")
 
-## Set day time
+## Place many blocks
 
-Set time of day with:
+To fill all the space from one point to another with water:
 
 ```python
-mc.set_day_time('day')
+mc.place_blocks('water', [200, 300, -500], [300, 100, -600])
 ```
 
-Valid values are: day, night, noon, midnight
+## Place blocks in a line
+
+Given a position and rotation, you can place a line of blocks:
+
+```python
+mc.place_blocks_in_line('iron_ore', [100, 200, 300], 194.55, 5)
+```
+
+To place 20 blocks in the direction a player is looking:
+
+```python
+mc.place_blocks_in_line('iron_ore', player.position, player.rotation[1], 20)
+```
 
 ## Get blocks
 
@@ -125,12 +96,29 @@ mc.get_blocks([100, 150, 100], [110, 150, 120])
 ]
 ```
 
-## Lift boot
+# Entities
 
-If you are playing with the "boot" enabled, you won't be able to kill mobs, break blocks, or pickup items. You can lift this "boot" for 30 seconds by calling:
+## Spawn an entity
+
+To place a spider at x,y,z of 200, 300, -500:
 
 ```python
-mc.lift_boot()
+mc.spawn_entity('spider', [200, 300, -500])
+```
+
+the first argument will be one of [Entity Types](https://minecraft-ids.grahamedgecombe.com/entities) (look at the names that start with "minecraft:" - not all of them work for some reason)
+
+## Get nearby entities
+
+To get entities within 20 blocks of the player with name 'jeremylightsmith',
+
+```python
+entities = mc.nearby_entities('jeremylightsmith', 20)
+
+=> [
+  {"rotation"=>[0.0, 144.65784], "name"=>"Skeleton", "id"=>1547, "position"=>[102.94159925548978, 52.0, -116.88061295634945]}, 
+  {"rotation"=>[0.0, 269.92163], "name"=>"Zombie", "id"=>1417, "position"=>[112.88471024118915, 71.0, -126.49907592295955]}
+]
 ```
 
 # Events
@@ -151,6 +139,26 @@ def on_player_move(event):
     player = event.player
     
     print(player.name, " moved to ", player.position)
+```
+
+# Other
+
+## Set day time
+
+Set time of day with:
+
+```python
+mc.set_day_time('day')
+```
+
+Valid values are: day, night, noon, midnight
+
+## Lift boot
+
+If you are playing with the "boot" enabled, you won't be able to kill mobs, break blocks, or pickup items. You can lift this "boot" for 30 seconds by calling:
+
+```python
+mc.lift_boot()
 ```
 
 # Recipes
