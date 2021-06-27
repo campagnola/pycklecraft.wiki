@@ -1,0 +1,1 @@
+[Basics](https://github.com/campagnola/pycklecraft/wiki/Docs#basics)
