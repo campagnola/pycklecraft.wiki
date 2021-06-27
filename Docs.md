@@ -10,7 +10,7 @@ This is how to use pycklecraft.
 import sys
 import pycklecraft
 
-p = pycklecraft.PicklecraftClient('flarion.local', verbose=True)
+mc = pycklecraft.PicklecraftClient('flarion.local', verbose=True)
 ```
 
 ## Place a block
@@ -18,7 +18,7 @@ p = pycklecraft.PicklecraftClient('flarion.local', verbose=True)
 To place a glass block at x,y,z of 200, 300, -500:
 
 ```python
-p.place_block('glass', [200, 300, -500])
+mc.place_block('glass', [200, 300, -500])
 ```
 
 the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.com/) (look at the names that start with "minecraft:")
@@ -28,33 +28,33 @@ the 'type' will be one of [Block Types](https://minecraft-ids.grahamedgecombe.co
 To fill all the space from one point to another with water:
 
 ```python
-p.place_blocks('water', [200, 300, -500], [300, 100, -600])
+mc.place_blocks('water', [200, 300, -500], [300, 100, -600])
 ```
 
 ## Place blocks in a line
 
 Given a position and rotation, you can place a line of blocks:
 
-```
-p.place_blocks_in_line('iron_ore', [100, 200, 300], 194.55, 5)
+```python
+mc.place_blocks_in_line('iron_ore', [100, 200, 300], 194.55, 5)
 ```
 
 To place 20 blocks in the direction a player is looking:
 
-```
-p.place_blocks_in_line('iron_ore', player.position, player.rotation[1], 20)
+```python
+mc.place_blocks_in_line('iron_ore', player.position, player.rotation[1], 20)
 ```
 
 ## Get all players
 
 ```python
-players = p.players
+players = mc.players
 ```
 
 ## Get specific player
 
 ```python
-player = p.player('jeremylightsmith')
+player = mc.player('jeremylightsmith')
 
 player.data
 => {"rotation"=>[-4.4999704, -351.89972], "name"=>"jeremylightsmith", "id"=>1121, "position"=>[100.50084227348208, 68.0, -128.58622119695713]}
@@ -62,7 +62,7 @@ player.data
 
 To get position information for that player:
 
-```
+```python
 player.position
 => [100.50084227348208, 68.0, -128.58622119695713]
 
@@ -81,7 +81,7 @@ player.z
 To get entities within 20 blocks of the player with name 'jeremylightsmith',
 
 ```python
-entities = p.nearby_entities('jeremylightsmith', 20)
+entities = mc.nearby_entities('jeremylightsmith', 20)
 
 => [
   {"rotation"=>[0.0, 144.65784], "name"=>"Skeleton", "id"=>1547, "position"=>[102.94159925548978, 52.0, -116.88061295634945]}, 
@@ -93,8 +93,8 @@ entities = p.nearby_entities('jeremylightsmith', 20)
 
 Set time of day with:
 
-```
-p.set_day_time('day')
+```python
+mc.set_day_time('day')
 ```
 
 Valid values are: day, night, noon, midnight
@@ -104,7 +104,7 @@ Valid values are: day, night, noon, midnight
 Get a list of all blocks between points:
 
 ```python
-p.get_blocks([100, 150, 100], [110, 150, 120])
+mc.get_blocks([100, 150, 100], [110, 150, 120])
 => [
  {'type': 'minecraft:dirt'},
  {'type': 'minecraft:grass_block', 'properties': {'snowy': 'false'}},
@@ -119,24 +119,28 @@ p.get_blocks([100, 150, 100], [110, 150, 120])
 
 If you are playing with the "boot" enabled, you won't be able to kill mobs, break blocks, or pickup items. You can lift this "boot" for 30 seconds by calling:
 
+```python
+mc.lift_boot()
 ```
-p.lift_boot()
-```
+
+# Events
 
 ## Listen for a command
 
+```python
+@mc.on_command('/ice')
+def ice(event):
+    print("command:", cmd)
 ```
-def on_command(cmd):
-    print("CMD:", cmd)
 
-p.set_on_command(on_command)
-```
+## Listen for player movement
 
-This would listen for a specific command...
-
-```
-def on_command(cmd):
-    print("CMD:", cmd)
+```python
+@mc.on_event('player_move_event')
+def on_player_move(event):
+    player = event.player
+    
+    print(player.name, " moved to ", player.position)
 ```
 
 # Recipes
@@ -144,6 +148,6 @@ def on_command(cmd):
 ## Place a block above a player's head
 
 ```python
-player = p.player('jeremylightsmith')
-p.place_block('glass', player.x, player.y + 2, player.z)
+player = mc.player('jeremylightsmith')
+mc.place_block('glass', player.x, player.y + 2, player.z)
 ```
