@@ -127,8 +127,8 @@ entities = mc.nearby_entities('jeremylightsmith', 20)
 
 ```python
 @mc.on_command('/ice')
-def ice(player, event):
-    print("command:", cmd)
+def ice(player, command):
+    print("command:", command)
 ```
 
 ## Listen for player movement
